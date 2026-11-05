@@ -41,8 +41,10 @@ dotfiles/
 │   │   └── dot-config/herdr/config.toml
 │   ├── nvim/
 │   │   └── dot-config/nvim/
-│   └── tmux/
-│       └── dot-tmux.conf
+│   └── yazi/
+│       └── dot-config/yazi/
+│           ├── keymap.toml
+│           └── yazi.toml
 ├── linux/                # Linux-specific configs
 │   ├── ghostty/
 │   │   └── dot-config/ghostty/config
@@ -210,15 +212,31 @@ automática de perfil ao conectar/desconectar monitores. Perfis são amarrados
 por EDID/descrição do monitor (sobrevivem à troca de conector). Editar pelo
 TUI (`hyprmoncfg`) ou pelo painel já reflete neste repo via symlink do stow.
 
-### Tmux
+### Herdr (multiplexador de terminal)
 
-Config at `common/tmux/dot-tmux.conf` (prefix: `C-a`). Useful bindings:
+Config em `common/herdr/dot-config/herdr/config.toml` (prefixo: `C-a`). Suporte
+a gráficos Kitty/Ghostty habilitado (`kitty_graphics = true`) e navegação direta
+entre painéis com `Ctrl + H/J/K/L`.
 
-| Binding | Action |
-| ------- | ------ |
-| `C-a r` | Reload `~/.tmux.conf` |
-| `C-a h/j/k/l` | Navigate panes (vim-style) |
-| `C-a X` | Kill current session (asks for confirmation) |
+### Yazi (gerenciador de arquivos TUI)
+
+Config compartilhada em `common/yazi/dot-config/yazi/` (`yazi.toml` e `keymap.toml`),
+herdando dinamicamente as cores do terminal (Omarchy no Linux e Ghostty no macOS).
+
+* **No terminal (`y`):** wrapper configurado no `.zshrc` (macOS) e `.bashrc`
+  (Linux via `install.sh`). Ao sair com `q`, o shell muda automaticamente para a
+  pasta onde você parou (`Q` sai mantendo a pasta original).
+* **No Neovim (`yazi.nvim`):** explorador principal do editor:
+  * `<leader>e` ou `<leader>-`: Abre o Yazi no arquivo atual.
+  * `<leader>E` ou `<leader>cw`: Abre o Yazi no diretório de trabalho (`cwd`).
+  * `<C-Up>`: Retoma a última sessão do Yazi.
+  * `<C-s>` (dentro do Yazi no Neovim): Busca texto na pasta atual com `snacks.picker`.
+  * `<C-g>` (dentro do Yazi no Neovim): Busca e substitui na pasta atual com `grug-far`.
+* **Atalhos extras no Yazi:**
+  * `!`: Abre um shell interativo no diretório atual.
+  * `g w` / `g D` / `g o`: Pula para `~/Work`, `~/dotfiles` ou `~/Documents`.
+  * `Z`: Pula para diretórios frequentes via `zoxide`.
+  * `s` / `S`: Busca arquivos por nome (`fd`) ou conteúdo (`ripgrep`).
 
 ---
 

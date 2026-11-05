@@ -1,0 +1,28 @@
+# Configuração do Yazi (~/.config/yazi/yazi.toml)
+# Documentação oficial: https://yazi-rs.github.io/docs/configuration/yazi
+# Nota: Sem theme.toml customizado para herdar 100% as cores ANSI do terminal (Omarchy / Ghostty).
+
+#:schema https://yazi-rs.github.io/schemas/yazi.json
+
+[mgr]
+# Proporção das 3 colunas: [pai, atual, preview]
+ratio          = [ 1, 3, 4 ]
+sort_by        = "natural"
+sort_sensitive = false
+sort_reverse   = false
+sort_dir_first = true
+sort_translit  = true
+linemode       = "size"
+show_hidden    = true
+show_symlink   = true
+scrolloff      = 5
+mouse_events   = [ "click", "scroll", "drag" ]
+
+[preview]
+wrap          = "no"
+tab_size      = 2
+max_width     = 1500
+max_height    = 1500
+image_delay   = 30
+image_filter  = "lanczos3"
+image_quality = 85

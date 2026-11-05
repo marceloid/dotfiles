@@ -196,3 +196,23 @@ export PATH=/Users/joaomarcelo/.opencode/bin:$PATH
 # pi-fff (substitui built-in find/grep pelo FFF)
 export PI_FFF_MODE="override"
 
+# Yazi wrapper: muda para o diretório atual ao sair com 'q' ('Q' sai sem mudar)
+function y() {
+  local tmp="$(mktemp -t "yazi-cwd.XXXXXX")" cwd
+  command yazi "$@" --cwd-file="$tmp"
+  if cwd="$(command cat -- "$tmp")" && [ -n "$cwd" ] && [ "$cwd" != "$PWD" ]; then
+    builtin cd -- "$cwd"
+  fi
+  rm -f -- "$tmp"
+}
+
+function yazi() {
+  if [[ "$*" == *"--"* ]]; then
+    command yazi "$@"
+  else
+    y "$@"
+  fi
+}
+
+
+

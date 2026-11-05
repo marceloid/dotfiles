@@ -77,11 +77,42 @@ fi
 # No Omarchy 4 o gh gerencia as credenciais do git para o GitHub.
 # `gh auth setup-git` registra o credential helper no config global do git.
 if [[ "$OS" == "linux" ]] && command -v gh >/dev/null; then
-  if gh auth status >/dev/null 2>&1; then
+  if grep -q "gh auth git-credential" "$HOME/.gitconfig" 2>/dev/null; then
+    echo "🔐 Credential helper do gh já configurado em ~/.gitconfig."
+  elif gh auth status >/dev/null 2>&1; then
     echo "🔐 Configurando credential helper do git via gh..."
     gh auth setup-git
   else
     echo "⚠️  gh instalado mas não autenticado. Rode 'gh auth login' e depois 'gh auth setup-git'."
+  fi
+fi
+
+###############################################################################
+# Linux: garantir função wrapper 'y' do Yazi no ~/.bashrc
+###############################################################################
+if [[ "$OS" == "linux" && -f "$HOME/.bashrc" ]]; then
+  if ! grep -q "yazi-cwd" "$HOME/.bashrc"; then
+    echo "🦆 Adicionando função wrapper 'y' do Yazi ao ~/.bashrc..."
+    cat << 'EOF' >> "$HOME/.bashrc"
+
+# Yazi wrapper: muda para o diretório atual ao sair com 'q' ('Q' sai sem mudar)
+function y() {
+  local tmp="$(mktemp -t "yazi-cwd.XXXXXX")" cwd
+  command yazi "$@" --cwd-file="$tmp"
+  if cwd="$(command cat -- "$tmp")" && [ -n "$cwd" ] && [ "$cwd" != "$PWD" ]; then
+    builtin cd -- "$cwd"
+  fi
+  rm -f -- "$tmp"
+}
+
+function yazi() {
+  if [[ "$*" == *"--"* ]]; then
+    command yazi "$@"
+  else
+    y "$@"
+  fi
+}
+EOF
   fi
 fi
 

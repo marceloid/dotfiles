@@ -20,6 +20,7 @@ text = "#FAFCFB"
 [terminal]
 shell_mode = "auto"
 new_cwd = "follow"
+kitty_graphics = true
 
 [keys]
 # Prefixo no estilo tmux (Ctrl+a ou Ctrl+b)

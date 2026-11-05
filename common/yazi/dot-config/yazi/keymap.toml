@@ -1,0 +1,16 @@
+# Atalhos customizados do Yazi (~/.config/yazi/keymap.toml)
+# Usa prepend_keymap para preservar todos os atalhos padrão do Yazi (Vim-style)
+# Documentação: https://yazi-rs.github.io/docs/configuration/keymap
+
+#:schema https://yazi-rs.github.io/schemas/keymap.json
+
+[mgr]
+prepend_keymap = [
+	# Abre um subshell interativo rápido no diretório atual com '!'
+	{ on = "!", run = 'shell "$SHELL" --block', desc = "Abrir shell no diretório atual" },
+
+	# Atalhos rápidos de navegação para pastas frequentes
+	{ on = [ "g", "w" ], run = "cd ~/Work",      desc = "Ir para ~/Work" },
+	{ on = [ "g", "D" ], run = "cd ~/dotfiles",  desc = "Ir para ~/dotfiles" },
+	{ on = [ "g", "o" ], run = "cd ~/Documents", desc = "Ir para ~/Documents" },
+]

@@ -19,8 +19,8 @@ editar o repo com segurança**.
 Stow cria symlinks de `$HOME` apontando para os arquivos deste repo. Por exemplo:
 
 ```
-~/.tmux.conf               -> ~/dotfiles/common/tmux/dot-tmux.conf
-~/.config/kitty/kitty.conf -> ~/dotfiles/common/kitty/dot-config/kitty/kitty.conf
+~/.config/yazi/yazi.toml   -> ~/dotfiles/common/yazi/dot-config/yazi/yazi.toml
+~/.config/herdr/config.toml -> ~/dotfiles/common/herdr/dot-config/herdr/config.toml
 ```
 
 - **Sempre edite o arquivo-fonte aqui dentro do repo** (o caminho com prefixo
@@ -38,8 +38,8 @@ alvo. Exemplos:
 
 | No repo                                        | Alvo em `$HOME`                  |
 | ---------------------------------------------- | -------------------------------- |
-| `common/tmux/dot-tmux.conf`                    | `~/.tmux.conf`                   |
-| `common/kitty/dot-config/kitty/kitty.conf`     | `~/.config/kitty/kitty.conf`     |
+| `common/yazi/dot-config/yazi/yazi.toml`        | `~/.config/yazi/yazi.toml`       |
+| `common/herdr/dot-config/herdr/config.toml`    | `~/.config/herdr/config.toml`    |
 | `macos/ghostty/dot-config/ghostty/config` | `~/.config/ghostty/config`       |
 | `linux/ghostty/dot-config/ghostty/config` | `~/.config/ghostty/config`       |
 | `macos/zsh/dot-zshrc`                          | `~/.zshrc`                       |
@@ -61,12 +61,13 @@ dotfiles/
 ├── .stow-local-ignore  # O que o stow ignora
 ├── common/             # Configs compartilhadas (Linux + macOS)
 │   ├── espanso/        # dot-config/espanso
-│   ├── herdr/          # dot-config/herdr
-│   ├── nvim/           # dot-config/nvim (LazyVim)
-│   └── tmux/           # dot-tmux.conf + dot-config/tmux
+│   ├── herdr/          # dot-config/herdr (Multiplexador de terminal/agentes)
+│   ├── nvim/           # dot-config/nvim (LazyVim + Yazi)
+│   └── yazi/           # dot-config/yazi (Gerenciador de arquivos TUI)
 ├── linux/              # Específico Linux
 │   ├── ghostty/        # dot-config/ghostty (Omarchy theme dinâmico + atalhos Linux)
-│   └── git/            # dot-gitconfig (identidade + prefs; defaults vêm do Omarchy)
+│   ├── git/            # dot-gitconfig (identidade + prefs; defaults vêm do Omarchy)
+│   └── hyprmoncfg/     # dot-config/hyprmoncfg/profiles (Perfis de monitores)
 └── macos/              # Específico macOS
     ├── aerospace/      # dot-config/aerospace (Tiling WM)
     ├── ghostty/        # dot-config/ghostty
@@ -92,8 +93,8 @@ ferramenta específica:
 | App       | Como recarregar                                  |
 | --------- | ------------------------------------------------ |
 | aerospace | `aerospace reload-config` (ou Alt+Shift+; -> Esc) |
-| tmux      | `tmux source-file ~/.tmux.conf` (ou prefix + `r`) |
 | nvim      | `:source %` ou reiniciar o Neovim                 |
+| yazi      | Reiniciar o Yazi (`q` e `y`)                      |
 | espanso   | `espanso restart`                                 |
 | herdr     | `prefix+shift+r` (reload_config) ou reiniciar     |
 | ghostty (macOS) | `Cmd+Shift+,` (ou reiniciar o ghostty)     |
@@ -104,7 +105,7 @@ ferramenta específica:
 - Remover todos os symlinks: `./install.sh --unstow`
 - Stowar um pacote isolado:
   ```bash
-  stow --dotfiles -v -t ~ -d common/tmux tmux
+  stow --dotfiles -v -t ~ -d common yazi
   ```
 - **Preview** sem alterar nada: `stow -n --dotfiles common/<pkg>`
 
@@ -129,15 +130,12 @@ O `install.sh` é idempotente.
 1. **macOS vs Linux no espanso:** o `install.sh` cria um symlink
    `~/Library/Application Support/espanso -> ~/.config/espanso` no macOS para
    usar a mesma fonte. Não duplique essa config.
-2. **Plugins do tmux (TPM):** vivem em `common/tmux/dot-tmux/plugins/` e estão
-   no `.gitignore` do pacote — **não versioná-los**. O `dot-tmux.conf` clona o
-   TPM automaticamente se faltar.
-3. **Credenciais do GitHub:** no Omarchy 4 o `gh` faz o papel de credential
+2. **Credenciais do GitHub:** no Omarchy 4 o `gh` faz o papel de credential
    helper (`gh auth setup-git`, chamado pelo `install.sh`). Não versionar
    helpers com caminhos absolutos de máquina no gitconfig.
-4. **Editar alvo em `~/` em vez da fonte:** faz o symlink virar arquivo comum e
+3. **Editar alvo em `~/` em vez da fonte:** faz o symlink virar arquivo comum e
    quebra o gerenciamento pelo stow. Sempre confirme o caminho antes de editar.
-5. **`.stow-local-ignore`** exclui `scripts`, `install.sh`, `README.md`, etc. do
+4. **`.stow-local-ignore`** exclui `scripts`, `install.sh`, `README.md`, etc. do
    stow — esses arquivos não devem virar links em `$HOME`.
 
 ---
@@ -147,5 +145,3 @@ O `install.sh` é idempotente.
 - **Adicionar um novo app compartilhado:** crie `common/<app>/dot-config/<app>/`
   e rode `./install.sh`. Atualize o `README.md`.
 - **Adicionar config só de Linux/macOS:** crie `linux/<app>/` ou `macos/<app>/`.
-- **Trocar/atualizar um plugin do tmux:** edite a lista de `@plugin` no
-  `common/tmux/dot-tmux.conf`; o TPM cuida do resto.
