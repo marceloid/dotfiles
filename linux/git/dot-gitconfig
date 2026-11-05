@@ -22,5 +22,11 @@
 [credential "https://gist.github.com"]
 	helper = 
 	helper = !gh auth git-credential
-[credential]
+
+# O servidor proprio (sem helper do gh) e o unico que precisa de texto plano.
+# NAO usar [credential] global: na operacao de gravar, o git chama TODOS os
+# helpers, entao um store generico regrava credencial do github.com em claro
+# mesmo com o reset (helper vazio) das secoes acima -- medido com GIT_TRACE.
+[credential "https://git.joaomarceloav.com.br"]
+	helper = 
 	helper = store
