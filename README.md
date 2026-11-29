@@ -218,7 +218,7 @@ Config em `common/herdr/dot-config/herdr/config.toml`. Espelha o estilo do
 config tmux do Omarchy (`config/tmux/tmux.conf`): sessão tmux → workspace,
 janela → aba, painel → painel. Destaques:
 
-* **Prefixo:** `Ctrl + Espaço` (reload com `prefix + q`, ajuda `prefix + ?`).
+* **Prefixo:** `Ctrl + a` (reload com `prefix + q`, ajuda `prefix + ?`).
 * **Painéis:** splits `prefix + h` / `prefix + v` (ou `Alt+Enter` /
   `Alt+Shift+Enter`), fechar `prefix + x`, zoom `prefix + z`.
 * **Navegação de painéis:** `Ctrl + Alt + setas` (sem prefixo), resize com
