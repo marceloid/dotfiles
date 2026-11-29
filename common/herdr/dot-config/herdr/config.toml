@@ -31,16 +31,22 @@ detach = "prefix+d"
 copy_mode = "prefix+["
 
 # Panes
-split_horizontal = ["prefix+h", "alt+enter"]
-split_vertical = ["prefix+v", "alt+shift+enter"]
+# split: alt+enter = horizontal (topo/baixo), alt+shift+enter = vertical (lado a lado)
+# (prefix+h/k ficam para navegação de painéis; o tmux %/" não existe no herdr)
+split_horizontal = "alt+enter"
+split_vertical = "alt+shift+enter"
 close_pane = ["prefix+x", "alt+esc"]
 zoom = "prefix+z"
 last_pane = "prefix+;"
 
-focus_pane_left = "ctrl+alt+left"
-focus_pane_down = "ctrl+alt+down"
-focus_pane_up = "ctrl+alt+up"
-focus_pane_right = "ctrl+alt+right"
+# Navegação vim/tmux com prefixo (prefixo protege o ctrl+h/j/k/l dos panes;
+# ctrl+h é backspace e ctrl+j é line-feed no readline — nunca bindar sem prefixo).
+# ctrl+alt+setas fica como atalho direto extra (família ctrl+alt é segura na
+# maioria dos terminais, segundo a doc do herdr).
+focus_pane_left = ["prefix+h", "ctrl+alt+left"]
+focus_pane_down = ["prefix+j", "ctrl+alt+down"]
+focus_pane_up = ["prefix+k", "ctrl+alt+up"]
+focus_pane_right = ["prefix+l", "ctrl+alt+right"]
 
 resize_mode = ["prefix+ctrl+left", "prefix+ctrl+down", "prefix+ctrl+up", "prefix+ctrl+right"]
 
@@ -56,7 +62,7 @@ rename_pane = "prefix+shift+o"
 # Windows -> tabs
 new_tab = "prefix+c"
 rename_tab = "prefix+r"
-close_tab = "prefix+k"
+close_tab = "prefix+shift+x"
 switch_tab = ["prefix+1..9", "alt+1..9"]
 previous_tab = ["prefix+p", "alt+left"]
 next_tab = ["prefix+n", "alt+right"]
@@ -98,3 +104,10 @@ tab_bar_right = [{ type = "zoom" }, { type = "hostname" }]
 # the basename of the pane cwd. This is what Hyprland shows in the group bar,
 # and it resolves on the server so remote sessions name the remote host.
 window_title = "{hostname}: {workspace}"
+
+status_indicators = "symbols"
+[ui.toast]
+delivery = "system"
+
+[ui.sound]
+enabled = true
