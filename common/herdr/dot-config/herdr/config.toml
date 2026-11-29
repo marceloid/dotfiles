@@ -1,136 +1,100 @@
 onboarding = false
-# herdr configuration (~/.config/herdr/config.toml)
+# Mirrors the Omarchy tmux config in config/tmux/tmux.conf
+# tmux session -> herdr workspace, tmux window -> herdr tab, tmux pane -> herdr pane
 
 [theme]
+# tmux ran on the terminal's own palette (bg=default, fg=default, ANSI blue accents)
 name = "terminal"
-auto_switch = false
 
+auto_switch = false
 [theme.custom]
-sidebar_bg = "#090809"
-active_row_bg = "#0c0b0c"
-selection_bg = "#584e51"
+# The tab bar sits on the terminal's own background, like tmux's bg=default, so
+# it turns see-through with the rest of the terminal under Glassy windows. With
+# no panel_bg the active tab's text falls back to surface_dim, so that is black
+# for dark text on the accent - same colors as status-left's "#[fg=black,bg=blue]"
 panel_bg = "reset"
-accent = "#b59790"
-red = "#c38b7b"
-green = "#87a9b0"
-yellow = "#6B5E73"
-blue = "#b59790"
-text = "#FAFCFB"
+surface_dim = "black"
 
 [terminal]
-shell_mode = "auto"
+# Matches -c "#{pane_current_path}" on every split, window, and session
 new_cwd = "follow"
-kitty_graphics = true
 
 [keys]
-# Prefixo no estilo tmux (Ctrl+a ou Ctrl+b)
-prefix = "ctrl+a"
+prefix = "ctrl+space"
 
-# Atalhos com prefixo (Ctrl+a seguido da tecla)
+# Config and help
+reload_config = "prefix+q"
 help = "prefix+?"
-settings = "prefix+s"
 detach = "prefix+d"
-reload_config = "prefix+shift+r"
-workspace_picker = "prefix+w"
-goto = "prefix+g"
-new_workspace = "prefix+shift+n"
-rename_workspace = "prefix+shift+w"
-close_workspace = "prefix+shift+d"
 
-# Abas / Janelas (Tabs)
-new_tab = "prefix+c"
-rename_tab = "prefix+,"
-previous_tab = "prefix+p"
-next_tab = "prefix+n"
-switch_tab = "prefix+1..9"
-close_tab = "prefix+shift+x"
+# Copy mode
+copy_mode = "prefix+["
 
-# Painéis (Panes) - Navegação direta estilo Vim (sem precisar de prefixo)
-focus_pane_left = "ctrl+h"
-focus_pane_down = "ctrl+j"
-focus_pane_up = "ctrl+k"
-focus_pane_right = "ctrl+l"
-cycle_pane_next = "prefix+tab"
-cycle_pane_previous = "prefix+shift+tab"
-
-# Divisão de painéis (Splits) - Idêntico ao padrão do Tmux
-split_vertical = "prefix+%"
-split_horizontal = "prefix+\""
-close_pane = "prefix+x"
+# Panes
+split_horizontal = ["prefix+h", "alt+enter"]
+split_vertical = ["prefix+v", "alt+shift+enter"]
+close_pane = ["prefix+x", "alt+esc"]
 zoom = "prefix+z"
-resize_mode = "prefix+r"
-toggle_sidebar = "prefix+b"
+last_pane = "prefix+;"
 
-# herdr-annotate (plugin "annotate", variante full)
-# Anota texto do terminal e devolve como contexto ao agente. O plugin nao traz
-# tecla padrao: sem este bloco as acoes ficam inacessiveis pelo teclado.
-[[keys.command]]
-key = "prefix+a"
-type = "plugin_action"
-command = "annotate.capture"
-description = "annotate text"
+focus_pane_left = "ctrl+alt+left"
+focus_pane_down = "ctrl+alt+down"
+focus_pane_up = "ctrl+alt+up"
+focus_pane_right = "ctrl+alt+right"
 
-[[keys.command]]
-key = "prefix+shift+a"
-type = "plugin_action"
-command = "annotate.copy-context"
-description = "copy annotations as context"
+resize_mode = ["prefix+ctrl+left", "prefix+ctrl+down", "prefix+ctrl+up", "prefix+ctrl+right"]
 
-[[keys.command]]
-key = "prefix+shift+c"
-type = "plugin_action"
-command = "annotate.copy-archive"
-description = "copy annotations as context and archive them"
+# Like resize-pane on C-M-S-arrows
+resize_pane_left = "ctrl+alt+shift+left"
+resize_pane_down = "ctrl+alt+shift+down"
+resize_pane_up = "ctrl+alt+shift+up"
+resize_pane_right = "ctrl+alt+shift+right"
 
-[[keys.command]]
-key = "prefix+ctrl+v"
-type = "plugin_action"
-command = "annotate.paste-archive"
-description = "paste annotations into the agent's prompt and archive them"
+# No tmux equivalent; herdr's default prefix+shift+p is taken by previous session
+rename_pane = "prefix+shift+o"
 
-[[keys.command]]
-key = "prefix+ctrl+s"
-type = "plugin_action"
-command = "annotate.send-archive"
-description = "send annotations to the agent and archive them"
+# Windows -> tabs
+new_tab = "prefix+c"
+rename_tab = "prefix+r"
+close_tab = "prefix+k"
+switch_tab = ["prefix+1..9", "alt+1..9"]
+previous_tab = ["prefix+p", "alt+left"]
+next_tab = ["prefix+n", "alt+right"]
 
-[[keys.command]]
-key = "prefix+m"
-type = "plugin_action"
-command = "annotate.manage"
-description = "manage annotations"
+# Like swap-window -t -1/+1 on M-S-Left/Right
+move_tab_previous = "alt+shift+left"
+move_tab_next = "alt+shift+right"
 
-# Revisao de documento e resposta do agente (plannotator-tui) -- so na variante full
-[[keys.command]]
-key = "prefix+o"
-type = "plugin_action"
-command = "annotate.open"
-description = "review documents in this folder"
-
-[[keys.command]]
-key = "prefix+shift+o"
-type = "plugin_action"
-command = "annotate.last"
-description = "review the agent's last reply"
-
-[[keys.command]]
-key = "prefix+ctrl+o"
-type = "plugin_action"
-command = "annotate.last-newest"
-description = "review the agent's newest reply"
+# Sessions -> workspaces
+new_workspace = "prefix+shift+c"
+rename_workspace = "prefix+shift+r"
+close_workspace = "prefix+shift+k"
+previous_workspace = ["prefix+shift+p", "alt+up"]
+next_workspace = ["prefix+shift+n", "alt+down"]
 
 [ui]
+accent = "blue"
+
+# tmux drew single-line dividers between adjacent panes and no outer frame
+pane_gaps = false
+pane_outer_borders = false
+
+# tmux had no scrollbar column beside its panes
+pane_scrollbars = false
+
+# kill-window and kill-session never asked
+confirm_close = false
+
+# automatic-rename gave windows a name without prompting
+prompt_new_tab_name = false
+
+# set -g mouse on
 mouse_capture = true
-copy_on_select = true
-pane_borders = true
-pane_gaps = true
-tab_bar_position = "top"
 
-agent_panel_sort = "priority"
-show_agent_labels_on_pane_borders = true
-status_indicators = "symbols"
-[session]
-resume_agents_on_restore = true
+# status-right had the zoom flag followed by #h
+tab_bar_right = [{ type = "zoom" }, { type = "hostname" }]
 
-[ui.toast]
-delivery = "system"
+# set -g set-titles on / set -g set-titles-string '#h:#W', where tmux's #W was
+# the basename of the pane cwd. This is what Hyprland shows in the group bar,
+# and it resolves on the server so remote sessions name the remote host.
+window_title = "{hostname}: {workspace}"
