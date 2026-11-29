@@ -96,7 +96,7 @@ ferramenta específica:
 | nvim      | `:source %` ou reiniciar o Neovim                 |
 | yazi      | Reiniciar o Yazi (`q` e `y`)                      |
 | espanso   | `espanso restart`                                 |
-| herdr     | `prefix+shift+r` (reload_config) ou reiniciar     |
+| herdr     | `prefix+q` (reload_config) ou reiniciar          |
 | ghostty (macOS) | `Cmd+Shift+,` (ou reiniciar o ghostty)     |
 | ghostty (Linux) | `omarchy restart terminal` (ou reiniciar)  |
 

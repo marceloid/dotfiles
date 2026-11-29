@@ -214,9 +214,23 @@ TUI (`hyprmoncfg`) ou pelo painel já reflete neste repo via symlink do stow.
 
 ### Herdr (multiplexador de terminal)
 
-Config em `common/herdr/dot-config/herdr/config.toml` (prefixo: `C-a`). Suporte
-a gráficos Kitty/Ghostty habilitado (`kitty_graphics = true`) e navegação direta
-entre painéis com `Ctrl + H/J/K/L`.
+Config em `common/herdr/dot-config/herdr/config.toml`. Espelha o estilo do
+config tmux do Omarchy (`config/tmux/tmux.conf`): sessão tmux → workspace,
+janela → aba, painel → painel. Destaques:
+
+* **Prefixo:** `Ctrl + Espaço` (reload com `prefix + q`, ajuda `prefix + ?`).
+* **Painéis:** splits `prefix + h` / `prefix + v` (ou `Alt+Enter` /
+  `Alt+Shift+Enter`), fechar `prefix + x`, zoom `prefix + z`.
+* **Navegação de painéis:** `Ctrl + Alt + setas` (sem prefixo), resize com
+  `Ctrl + Alt + Shift + setas`.
+* **Abas:** novo `prefix + c`, trocar `prefix + 1..9` ou `Alt + 1..9`, mover com
+  `Alt + Shift + setas`.
+* **Workspaces:** novo `prefix + Shift + c`, navegar `prefix + Shift + p/n` ou
+  `Alt + setas`.
+* **Tema `terminal`:** usa a paleta do próprio terminal (transparente nas
+  janelas Glassy), sem gaps nem scrollbars, como o tmux.
+* **`window_title = "{hostname}: {workspace}"`:** o título da janela do Hyprland
+  resolve o host remoto também (equivalente ao `set-titles` do tmux).
 
 ### Yazi (gerenciador de arquivos TUI)
 
