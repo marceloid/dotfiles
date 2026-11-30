@@ -59,6 +59,12 @@ resize_pane_right = "ctrl+alt+shift+right"
 # No tmux equivalent; herdr's default prefix+shift+p is taken by previous session
 rename_pane = "prefix+shift+o"
 
+# Agentes: ciclar e saltar direto sem prefixo (família ctrl+alt é segura
+# segundo a doc do herdr). Setas = panes, letras/números = agentes.
+next_agent = "ctrl+alt+n"
+previous_agent = "ctrl+alt+p"
+focus_agent = "ctrl+alt+1..9"
+
 # Windows -> tabs
 new_tab = "prefix+c"
 rename_tab = "prefix+r"
