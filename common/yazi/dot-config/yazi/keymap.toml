@@ -6,6 +6,9 @@
 
 [mgr]
 prepend_keymap = [
+	# Help completo no '?' (padrão do Yazi é <F1>; '?' era find previous)
+	{ on = "?", run = "help", desc = "Help completo" },
+
 	# Abre um subshell interativo rápido no diretório atual com '!'
 	{ on = "!", run = 'shell "$SHELL" --block', desc = "Abrir shell no diretório atual" },
 
