@@ -31,10 +31,9 @@ detach = "prefix+d"
 copy_mode = "prefix+["
 
 # Panes
-# split: alt+enter = horizontal (topo/baixo), alt+shift+enter = vertical (lado a lado)
-# (prefix+h/k ficam para navegação de painéis; o tmux %/" não existe no herdr)
-split_horizontal = "alt+enter"
-split_vertical = "alt+shift+enter"
+# split: padrão do herdr — prefix+v = lado a lado, prefix+minus = topo/baixo
+split_vertical = "prefix+v"
+split_horizontal = "prefix+minus"
 close_pane = ["prefix+x", "alt+esc"]
 zoom = "prefix+z"
 last_pane = "prefix+;"

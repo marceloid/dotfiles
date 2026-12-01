@@ -219,8 +219,8 @@ config tmux do Omarchy (`config/tmux/tmux.conf`): sessão tmux → workspace,
 janela → aba, painel → painel. Destaques:
 
 * **Prefixo:** `Ctrl + a` (reload com `prefix + q`, ajuda `prefix + ?`).
-* **Painéis:** splits `Alt + Enter` (topo/baixo) / `Alt + Shift + Enter` (lado a
-  lado), fechar `prefix + x`, zoom `prefix + z`.
+* **Painéis:** splits `prefix + v` (lado a lado) / `prefix + minus` (topo/baixo),
+  fechar `prefix + x`, zoom `prefix + z`.
 * **Navegação de painéis:** `prefix + h/j/k/l` (vim/tmux-style) ou
   `Ctrl + Alt + setas` (direto); resize com `Ctrl + Alt + Shift + setas`.
 * **Abas:** novo `prefix + c`, fechar `prefix + Shift + x`, trocar
